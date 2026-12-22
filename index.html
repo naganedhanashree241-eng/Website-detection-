@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CyberShield | URL Safety Checker</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/">🛡 CyberShield</a>
+  <nav><a href="/">Scanner</a><a href="/about">About project</a></nav>
+</header>
+<main class="container">
+  <section class="hero">
+    <p class="eyebrow">CYBERSECURITY AWARENESS TOOL</p>
+    <h1>Check a link before<br><span>you click.</span></h1>
+    <p class="intro">Analyze a website URL for common phishing warning signs using simple, explainable security rules.</p>
+  </section>
+  <section class="panel">
+    <form method="POST">
+      <label for="url">Website URL</label>
+      <div class="input-row">
+        <input id="url" name="url" type="text" placeholder="https://example.com" required value="{{ request.form.get('url', '') }}">
+        <button type="submit">Analyze URL</button>
+      </div>
+      <p class="hint">Tip: Paste the full link. The checker does not open or visit it.</p>
+    </form>
+  </section>
+
+  {% if result %}
+    {% if result.error %}
+      <section class="result error"><h2>Input needed</h2><p>{{ result.error }}</p></section>
+    {% else %}
+      <section class="result {{ result.level }}">
+        <div class="result-head">
+          <div><p class="eyebrow">SCAN RESULT</p><h2>{{ result.status }}</h2></div>
+          <div class="score">{{ result.score }}<small>risk points</small></div>
+        </div>
+        <p class="scanned">{{ result.url }}</p>
+        <h3>What we noticed</h3>
+        <ul>{% for reason in result.reasons %}<li>{{ reason }}</li>{% endfor %}</ul>
+        <div class="advice"><strong>Recommended action</strong><p>{{ result.advice }}</p></div>
+        <p class="hint">Checked {{ result.checked_at }}</p>
+      </section>
+    {% endif %}
+  {% endif %}
+
+  <section class="cards">
+    <article><div class="card-icon">🔎</div><h3>URL inspection</h3><p>Checks domain structure, HTTPS, shortened links and suspicious wording.</p></article>
+    <article><div class="card-icon">⚠️</div><h3>Risk indication</h3><p>Shows a simple low, medium or high warning level with reasons.</p></article>
+    <article><div class="card-icon">🔐</div><h3>Safety guidance</h3><p>Provides practical steps to reduce phishing and credential theft risks.</p></article>
+  </section>
+  <p class="disclaimer">Educational prototype only. A low-risk result does not prove a website is safe.</p>
+</main>
+<footer>CyberShield • Student Cybersecurity Project</footer>
+</body>
+</html>

@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>About | CyberShield</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<header class="topbar"><a class="brand" href="/">🛡 CyberShield</a><nav><a href="/">Scanner</a><a href="/about">About project</a></nav></header>
+<main class="container">
+<section class="hero"><p class="eyebrow">PROJECT OVERVIEW</p><h1>About <span>CyberShield</span></h1><p class="intro">A beginner-friendly web application that teaches users to recognize common phishing URL indicators.</p></section>
+<section class="panel about">
+<h2>Problem statement</h2><p>Phishing messages often use deceptive links to trick people into sharing passwords, banking details or other personal information.</p>
+<h2>Proposed solution</h2><p>CyberShield inspects a submitted URL using transparent rules and explains which warning signs were found. It never opens the submitted website.</p>
+<h2>Technology stack</h2><ul><li>Python and Flask – backend</li><li>HTML and CSS – user interface</li><li>Python URL parsing and regular expressions – URL inspection</li></ul>
+<h2>Future scope</h2><ul><li>Integrate a reputable threat-intelligence API.</li><li>Add a labeled dataset and train/evaluate a machine-learning classifier.</li><li>Save scan history with user consent.</li><li>Add browser-extension support and multilingual safety tips.</li></ul>
+</section>
+<p class="disclaimer">This project is an educational prototype, not a substitute for enterprise security tools.</p>
+</main><footer>CyberShield • Student Cybersecurity Project</footer>
+</body></html>

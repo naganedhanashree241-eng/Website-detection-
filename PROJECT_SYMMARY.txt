@@ -1,0 +1,26 @@
+CYBERSHIELD – PHISHING WEBSITE DETECTION SYSTEM
+
+Project domain: Cybersecurity / Web Security
+Type: Beginner-level web application
+Frontend: HTML, CSS
+Backend: Python Flask
+Analysis: Rule-based URL inspection
+
+Objective:
+To help users identify common warning signs in suspicious website URLs before clicking them.
+
+Main modules:
+1. URL input
+2. URL parsing
+3. Suspicious pattern checking
+4. Risk indication
+5. Safety recommendations
+
+Limitations:
+This is an educational prototype. It does not contact threat-intelligence services, open URLs, or guarantee website safety.
+
+Run:
+py -m pip install -r 
+requirements.txt
+py app.py
+Open http://127.0.0.1:5000
